@@ -140,9 +140,6 @@ threadpoolctl==3.5.0
 tinycss2==1.4.0
 tokenizers==0.20.1
 tomli==2.0.2
-torch==1.13.1+cu116
-torchaudio==0.13.1+cu116
-torchvision==0.14.1+cu116
 tornado==6.4.1
 tqdm==4.66.5
 traitlets==5.14.3
