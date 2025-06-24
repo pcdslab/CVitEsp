@@ -11,7 +11,7 @@ System with Ubuntu 20.04 or later with at least 4 CPU cores, atleast 1 GPU, 64GB
      ```
    - If pip **is installed**, you should see an output similar to:
      ```console
-     ppara014@dragon:~/ESPFormer$ pip --version
+     ppara014@dragon:~/Cvit$ pip --version
      pip 24.0 from /usr/lib/python3.12/site-packages/pip (python 3.12)
      ```
    - If pip is installed, you can skip to step 3.
@@ -23,63 +23,29 @@ System with Ubuntu 20.04 or later with at least 4 CPU cores, atleast 1 GPU, 64GB
      ```
    - (You may need sudo permissions if you're working on a shared resource.)
 
-3. **Verify if venv is Installed**:
-   - Ensure that the `venv` module is available by running:
-     ```sh
-     python3 -m venv --help
-     ```
-   - If `venv` **is available**, you should see an output similar to:
-     ```console
-     ppara014@dragon:~/ESPFormer$ python3 -m venv --help
-     usage: venv [-h] [--system-site-packages] [--symlinks | --copies] [--clear] [--upgrade] [--without-pip] [--prompt PROMPT] [--upgrade-deps] ENV_DIR [ENV_DIR ...]
+3. **Install Conda**:
+   - [Step by Step Guide to Install Anaconda](https://www.anaconda.com/docs/getting-started/anaconda/install)
 
-     Creates virtual Python environments in one or more target directories.
 
-     positional arguments:
-     ENV_DIR               A directory to create the environment in.
-
-     options:
-     -h, --help            show this help message and exit
-     --system-site-packages
-                           Give the virtual environment access to the system site-packages dir.
-     --symlinks            Try to use symlinks rather than copies, when symlinks are not the default for the platform.
-     --copies              Try to use copies rather than symlinks, even when symlinks are the default for the platform.
-     --clear               Delete the contents of the environment directory if it already exists, before environment creation.
-     --upgrade             Upgrade the environment directory to use this version of Python, assuming Python has been upgraded in-place.
-     --without-pip         Skips installing or upgrading pip in the virtual environment (pip is bootstrapped by default)
-     --prompt PROMPT       Provides an alternative prompt prefix for this environment.
-     --upgrade-deps        Upgrade core dependencies (pip) to the latest version in PyPI
-
-     Once an environment has been created, you may wish to activate it, e.g., by sourcing an activate script in its bin directory.
-     ```
-   - If `venv` is installed, skip to step 5.
-
-4. **Install venv** (if not available):
-   - If `venv` is not available or returns an error, install it by running:
-     ```sh
-     sudo apt install python3.12-venv
-     ```
-   - (Sudo permissions may be required.)
-
-5. **Create a Virtual Environment**:
+4. **Create a Virtual Environment**:
    - Create a virtual environment named `myenv` (you can choose a different name if preferred) by running:
      ```sh
-     python3 -m venv myenv
+     conda create -n myenv python=3.10
      ```
 
-6. **Activate the Virtual Environment**:
+5. **Activate the Virtual Environment**:
    - Activate the virtual environment by running:
      ```sh
-     source myenv/bin/activate
+     conda activate myenv
      ```
 
-7. **Upgrade pip**:
+6. **Upgrade pip**:
    - Update pip to the latest version by running:
      ```sh
      python -m pip install --upgrade pip
      ```
 
-8. **Download the Repository**:
+7. **Download the Repository**:
    - Clone the repository to your local machine and navigate to the project directory by running:
      ```sh
      git clone https://github.com/pcdslab/CVitEsp.git
@@ -87,7 +53,7 @@ System with Ubuntu 20.04 or later with at least 4 CPU cores, atleast 1 GPU, 64GB
      ```
    - For more information, see [managing repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
 
-9. **Install Required Packages**:
+8. **Install Required Packages**:
    - Install the necessary Python packages by running:
      ```sh
      pip install torch==2.4.0 torchvision==0.19.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cu118
